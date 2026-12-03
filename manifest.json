@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "PoE 2 Trade QoL",
+  "version": "0.1.0",
+  "description": "Keep filters and search results side by side on the official Path of Exile 2 trade site.",
+  "minimum_chrome_version": "120",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.pathofexile.com/trade2",
+        "https://www.pathofexile.com/trade2/*"
+      ],
+      "css": [
+        "src/features/trade-background.css",
+        "src/features/split-layout.css"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+/* A listed-items form and its results portal must both be mounted. The bulk
+   exchange uses a different form, including when reached through site tabs. */
+@media (min-width: 1280px) {
+  #trade:has(> .top .search-advanced-pane.blue):has(> .top .search-advanced-pane.brown):has(> #vue3-portal) {
+    --poe2-trade-gap: 14px;
+    --poe2-trade-results-width: 816px;
+    --poe2-trade-sticky-top: 12px;
+    --poe2-trade-panel: #141618;
+    --poe2-trade-border: #554531;
+
+    display: grid;
+    /* Give the native filter pairs room while reserving space for listing cards. */
+    grid-template-columns:
+      clamp(400px, calc(100% - var(--poe2-trade-results-width) - var(--poe2-trade-gap)), 800px)
+      minmax(0, 1fr);
+    column-gap: var(--poe2-trade-gap);
+    inline-size: calc(100% - 32px);
+    max-inline-size: 2080px;
+    margin-inline: auto;
+    align-items: start;
+    overflow: visible;
+
+    & > .navigation {
+      grid-area: 1 / 1 / 2 / -1;
+    }
+
+    & > .clear {
+      display: none;
+    }
+
+    & > .top {
+      grid-area: 2 / 1;
+      container: poe2-trade-filters / inline-size;
+      position: sticky;
+      inset-block-start: var(--poe2-trade-sticky-top);
+      align-self: start;
+      min-inline-size: 0;
+      max-block-size: calc(100dvh - 2 * var(--poe2-trade-sticky-top));
+      overflow: auto;
+      overscroll-behavior: contain;
+      scroll-padding-block-start: 72px;
+      scrollbar-width: thin;
+      scrollbar-color: #6b5a45 var(--poe2-trade-panel);
+      background: var(--poe2-trade-panel);
+      outline: 1px solid var(--poe2-trade-border);
+      outline-offset: -1px;
+    }
+
+    /* Give Vue's display:contents portal a grid box without moving native
+       listing nodes or creating a second scroll container for the results. */
+    & > #vue3-portal {
+      grid-area: 2 / 2;
+      display: block !important;
+      min-inline-size: 0;
+    }
+
+    & > #vue3-portal > .results {
+      box-shadow: 0 0 0 1px rgb(85 69 49 / 55%);
+    }
+
+    /* The site collapses the outer form on search. Individual accordions
+       still use the site's own visibility rules. */
+    & > .top .search-advanced.search-advanced-hidden,
+    & > .top .search-advanced.search-advanced-hidden .search-advanced-items {
+      block-size: auto !important;
+      max-block-size: none !important;
+      overflow: visible !important;
+    }
+
+    & > .top :is(.search-left, .search-right, .search-advanced-pane) {
+      box-sizing: border-box;
+      inline-size: 100%;
+    }
+
+    /* At the site's native pane width, let it size paired and full-width fields. */
+    @container poe2-trade-filters (width < 730px) {
+      & > .top .search-advanced-pane.blue .filter-group-body > .filter {
+        inline-size: 100%;
+      }
+
+      & > .top .search-advanced-pane.blue .filter-property .filter-select {
+        inline-size: 100% !important;
+      }
+    }
+
+    & > .top .controls {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--poe2-trade-panel);
+      border-block-end: 1px solid var(--poe2-trade-border);
+    }
+
+    & > .top .controls > :is(.controls-left, .controls-center, .controls-right) {
+      inline-size: auto;
+      min-inline-size: 0;
+      padding: 0;
+    }
+
+    & > .top .controls > .controls-center {
+      flex: 1 1 100px;
+    }
+
+    & > .top .controls > .controls-right {
+      margin-inline-start: auto;
+    }
+
+    & > .top .controls .search-btn {
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+
+    & > .top .controls :is(.clear-btn, .livesearch-btn) {
+      min-inline-size: 0;
+    }
+
+    & > .top .controls > .clear,
+    & > .top .controls .toggle-search-btn,
+    & > .top .controls > .controls-left:empty {
+      display: none;
+    }
+  }
+}
