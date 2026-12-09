@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "Keep filters and search results side by side on the official Path of Exile 2 trade site.",
   "minimum_chrome_version": "120",
+  "permissions": ["storage"],
   "content_scripts": [
     {
       "matches": [
@@ -12,9 +13,13 @@
       ],
       "css": [
         "src/features/trade-background.css",
-        "src/features/split-layout.css"
+        "src/features/split-layout.css",
+        "src/features/fuzzy-stat-search.css"
       ],
-      "js": ["src/features/filter-dropdowns.js"]
+      "js": [
+        "src/features/filter-dropdowns.js",
+        "src/features/fuzzy-stat-search.js"
+      ]
     }
   ]
 }
