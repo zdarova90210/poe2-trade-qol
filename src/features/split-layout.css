@@ -1,7 +1,7 @@
-/* A listed-items form and its results portal must both be mounted. The bulk
-   exchange uses a different form, including when reached through site tabs. */
+/* The listed-items form identifies this view even before results are mounted.
+   The bulk exchange uses a different form. */
 @media (min-width: 1280px) {
-  #trade:has(> .top .search-advanced-pane.blue):has(> .top .search-advanced-pane.brown):has(> #vue3-portal) {
+  #trade:has(> .top .search-advanced-pane.blue):has(> .top .search-advanced-pane.brown) {
     --poe2-trade-gap: 14px;
     --poe2-trade-results-width: 816px;
     --poe2-trade-sticky-top: 12px;
@@ -46,14 +46,17 @@
       outline-offset: -1px;
     }
 
-    /* Give Vue's display:contents portal a grid box without moving native
-       listing nodes or creating a second scroll container for the results. */
-    & > #vue3-portal {
+    & > :is(.results, #vue3-portal) {
       grid-area: 2 / 2;
-      display: block !important;
       min-inline-size: 0;
     }
 
+    /* The older trade markup wraps results in a display:contents portal. */
+    & > #vue3-portal {
+      display: block !important;
+    }
+
+    & > .results,
     & > #vue3-portal > .results {
       box-shadow: 0 0 0 1px rgb(85 69 49 / 55%);
     }
