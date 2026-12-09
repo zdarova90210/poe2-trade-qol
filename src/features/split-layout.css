@@ -75,6 +75,26 @@
       inline-size: 100%;
     }
 
+    & > .top .multiselect__content-wrapper[data-poe2-trade-placement] {
+      box-sizing: border-box;
+      max-height: var(--poe2-trade-menu-height) !important;
+      overscroll-behavior-y: contain;
+    }
+
+    & > .top .multiselect__content-wrapper[data-poe2-trade-placement="above"] {
+      top: auto;
+      bottom: 100%;
+    }
+
+    & > .top .multiselect__content-wrapper[data-poe2-trade-placement="below"] {
+      top: 100%;
+      bottom: auto;
+    }
+
+    & > .top .multiselect__content-wrapper[data-poe2-trade-menu-hidden] {
+      display: none !important;
+    }
+
     /* At the site's native pane width, let it size paired and full-width fields. */
     @container poe2-trade-filters (width < 730px) {
       & > .top .search-advanced-pane.blue .filter-group-body > .filter {

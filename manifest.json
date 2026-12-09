@@ -13,7 +13,8 @@
       "css": [
         "src/features/trade-background.css",
         "src/features/split-layout.css"
-      ]
+      ],
+      "js": ["src/features/filter-dropdowns.js"]
     }
   ]
 }
