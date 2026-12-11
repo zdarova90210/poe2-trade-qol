@@ -1,4 +1,4 @@
 html:has(#trade),
 body:has(#trade) {
-  background: #191718 !important;
+  background: #1d1d1d !important;
 }
